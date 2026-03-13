@@ -159,6 +159,34 @@ text-align:center;
 margin-top:40px;
 }
 
+/* MOBILE ADAPTIVE */
+
+@media (max-width:700px){
+
+header h1{
+font-size:35px;
+}
+
+header p{
+font-size:16px;
+}
+
+nav a{
+display:inline-block;
+margin:10px;
+font-size:15px;
+}
+
+section{
+padding:60px 6%;
+}
+
+.gallery{
+grid-template-columns:1fr;
+}
+
+}
+
 </style>
 </head>
 
@@ -272,6 +300,22 @@ lightboxImg.src=img.src;
 function closeLightbox(){
 lightbox.style.display="none";
 }
+
+/* CLOSE WHEN CLICK OUTSIDE */
+
+lightbox.addEventListener("click",(e)=>{
+if(e.target !== lightboxImg){
+lightbox.style.display="none";
+}
+});
+
+/* ESC KEY CLOSE */
+
+document.addEventListener("keydown",(e)=>{
+if(e.key === "Escape"){
+lightbox.style.display="none";
+}
+});
 
 </script>
 
