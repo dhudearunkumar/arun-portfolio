@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arun Kumar Dhude | Photographer</title>
+
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+line-height:1.6;
+}
+
+/* HEADER */
+
+header{
+height:100vh;
+background:url("cover.jpg") center/cover no-repeat;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+header h1{
+font-size:60px;
+letter-spacing:3px;
+}
+
+header p{
+font-size:20px;
+opacity:0.9;
+margin-top:10px;
+}
+
+/* NAV */
+
+nav{
+background:#000;
+text-align:center;
+padding:15px;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a{
+color:white;
+margin:20px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffcc00;
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 10%;
+text-align:center;
+}
+
+h2{
+margin-bottom:30px;
+font-size:32px;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+}
+
+.lightbox span{
+position:absolute;
+top:40px;
+right:50px;
+font-size:40px;
+cursor:pointer;
+}
+
+/* INSTAGRAM GRID */
+
+#instafeed{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+#instafeed img{
+width:100%;
+border-radius:10px;
+}
+
+/* CONTACT */
+
+.contact-links a{
+display:block;
+margin:10px;
+color:white;
+text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+padding:30px;
+text-align:center;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header data-aos="fade">
+<h1>Arun Kumar Dhude</h1>
+<p>Photographer • B.Tech CSE Student • Hyderabad</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#instagram">Instagram</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about" data-aos="fade-up">
+
+<h2>About Me</h2>
+
+<p>
+Hello! I'm Arun Kumar Dhude from Hyderabad.  
+I'm a B.Tech CSE student passionate about photography.
+I enjoy capturing nature, street life and creative moments
+through my camera lens.
+</p>
+
+</section>
+
+<section id="gallery" data-aos="zoom-in">
+
+<h2>Photography Gallery</h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+
+</div>
+
+</section>
+
+<section id="instagram" data-aos="fade-up">
+
+<h2>Instagram Photography</h2>
+
+<p>Follow my photography on Instagram: @arun.dnd</p>
+
+<div id="instafeed"></div>
+
+</section>
+
+<section id="contact" data-aos="fade-up">
+
+<h2>Contact</h2>
+
+<p>Email: dhudearunkumar@gmail.com</p>
+
+<div class="contact-links">
+
+<a href="https://github.com/dhudearunkumar">GitHub</a>
+
+<a href="https://www.linkedin.com/in/arun-kumar-dhude-a1986b3a1/">LinkedIn</a>
+
+<a href="https://instagram.com/arun.dnd">Instagram</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Arun Kumar Dhude | Photography Portfolio
+
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+<span onclick="closeLightbox()">×</span>
+<img id="lightbox-img">
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+duration:1200,
+once:true
+});
+
+/* LIGHTBOX */
+
+const images = document.querySelectorAll(".gallery img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+images.forEach(img=>{
+img.addEventListener("click",()=>{
+lightbox.style.display="flex";
+lightboxImg.src=img.src;
+});
+});
+
+function closeLightbox(){
+lightbox.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
